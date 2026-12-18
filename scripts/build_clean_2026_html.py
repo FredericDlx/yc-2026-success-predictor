@@ -389,10 +389,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .detail-top-meta {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .rank-pill {
@@ -409,29 +408,57 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       font-size: 12px;
       font-weight: 500;
       color: var(--ink-secondary);
-      margin-left: 8px;
+    }
+
+    .detail-name-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .ext-links {
-      display: flex;
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .ext-link {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 600;
       text-decoration: none;
-      border: 1px solid var(--border);
-      padding: 5px 11px;
-      border-radius: 7px;
-      background: #ffffff;
-      transition: all 0.12s ease;
+      padding: 6px 13px;
+      border-radius: 8px;
+      transition: all 0.14s ease;
+      line-height: 1.2;
     }
 
-    .ext-link:hover {
-      border-color: var(--ink);
-      color: var(--ink);
+    .ext-link-primary {
+      background: var(--ink);
+      color: #ffffff;
+      border: 1px solid var(--ink);
+    }
+
+    .ext-link-primary:hover {
+      background: var(--yc-orange);
+      border-color: var(--yc-orange);
+      color: #ffffff;
+    }
+
+    .ext-link-secondary {
+      background: var(--yc-orange-soft);
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+    }
+
+    .ext-link-secondary:hover {
+      background: #ffedd5;
+      border-color: var(--yc-orange);
+      color: #9a3412;
     }
 
     .detail-name {
@@ -967,17 +994,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       detailEl.innerHTML = `
         <div class="detail-top-meta">
-          <div>
-            <span class="rank-pill">#${c.rank} sur ${META.total}</span>
-            <span class="tier-label">${escapeHtml(c.tier)}</span>
-          </div>
-          <div class="ext-links">
-            ${c.website ? `<a class="ext-link" href="${escapeHtml(c.website)}" target="_blank" rel="noopener">Site web ↗</a>` : ""}
-            ${c.url ? `<a class="ext-link" href="${escapeHtml(c.url)}" target="_blank" rel="noopener">Fiche annuaire ↗</a>` : ""}
-          </div>
+          <span class="rank-pill">#${c.rank} sur ${META.total}</span>
+          <span class="tier-label">${escapeHtml(c.tier)}</span>
         </div>
 
-        <h1 class="detail-name">${escapeHtml(c.name)}</h1>
+        <div class="detail-name-row">
+          <h1 class="detail-name">${escapeHtml(c.name)}</h1>
+          <div class="ext-links">
+            ${c.website ? `<a class="ext-link ext-link-primary" href="${escapeHtml(c.website)}" target="_blank" rel="noopener">Site web ↗</a>` : ""}
+            ${c.url ? `<a class="ext-link ext-link-secondary" href="${escapeHtml(c.url)}" target="_blank" rel="noopener">Fiche annuaire ↗</a>` : ""}
+          </div>
+        </div>
         <p class="detail-oneliner">${escapeHtml(c.one_liner)}</p>
 
         <div class="facts-strip">
